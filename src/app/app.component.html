@@ -1,0 +1,41 @@
+<main class="page">
+  <h1>{{ title }}</h1>
+  <p class="lead">A tábla forrását a <code>useBodydata_()</code> logikai függvény választja ki.</p>
+
+  <label class="source-toggle">
+    <input
+      type="checkbox"
+      [checked]="showBodydata_"
+      (change)="toggleSource($event)" />
+    <span>bodydata_ megjelenítése</span>
+  </label>
+
+  <p class="source-label">Aktív tömb: <strong>{{ useBodydata_() ? 'bodydata_' : 'bodydata' }}</strong></p>
+
+  <p class="empty" *ngIf="tableData.length === 0">No rows left.</p>
+
+  <table *ngIf="tableData.length > 0">
+    <thead>
+      <tr>
+        <th *ngFor="let column of columns">{{ column }}</th>
+        <th class="actions"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of tableData; let i = index">
+        <td class="h2" *ngFor="let field of item | keyvalue: keepOrder; let j = index">
+          {{ field.value }}
+        </td>
+        <td>
+          <button
+            type="button"
+            (click)="deleteRow(i)"
+            style="transform: scale(0.9);"
+            [attr.aria-label]="'Delete row ' + (i + 1)">
+            <i class="sprite sprite-elutasit" style="transform: scale(0.9);"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
