@@ -16,6 +16,27 @@ export class AppComponent {
     { name: 'Csilla Tóth', city: 'Szeged', role: 'Admin' }
   ];
 
+  bodydata_: Record<string, string>[] = [
+    { name: 'Dóra Kiss', city: 'Pécs', role: 'Guest' },
+    { name: 'Endre Varga', city: 'Győr', role: 'Viewer' }
+  ];
+
+  /** Set this (or change useBodydata_()) to switch the table source. */
+  showBodydata_ = false;
+
+  /**
+   * Logical function that chooses the table source.
+   * true  -> bodydata_
+   * false -> bodydata
+   */
+  useBodydata_(): boolean {
+    return this.showBodydata_;
+  }
+
+  get tableData(): Record<string, string>[] {
+    return this.useBodydata_() ? this.bodydata_ : this.bodydata;
+  }
+
   /**
    * Angular's keyvalue pipe sorts keys alphabetically by default.
    * Returning 0 keeps the original property order so columns stay aligned.
@@ -23,15 +44,20 @@ export class AppComponent {
   keepOrder = (): number => 0;
 
   get columns(): string[] {
-    const firstRow = this.bodydata[0];
+    const firstRow = this.tableData[0];
     return firstRow ? Object.keys(firstRow) : [];
   }
 
+  toggleSource(event: Event): void {
+    this.showBodydata_ = (event.target as HTMLInputElement).checked;
+  }
+
   deleteRow(index: number): void {
-    if (index < 0 || index >= this.bodydata.length) {
+    const rows = this.tableData;
+    if (index < 0 || index >= rows.length) {
       return;
     }
 
-    this.bodydata.splice(index, 1);
+    rows.splice(index, 1);
   }
 }

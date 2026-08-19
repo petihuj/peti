@@ -14,23 +14,43 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render a table row for each bodydata item', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const rows = fixture.nativeElement.querySelectorAll('tbody tr');
-    expect(rows.length).toBe(3);
-  });
-
-  it('should remove the selected row when deleteRow is called', () => {
+  it('should render bodydata when the logical function is false', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-
-    app.deleteRow(1);
+    app.showBodydata_ = false;
     fixture.detectChanges();
 
-    expect(app.bodydata.length).toBe(2);
-    expect(app.bodydata[0]['name']).toBe('Anna Kovács');
-    expect(app.bodydata[1]['name']).toBe('Csilla Tóth');
+    const rows = fixture.nativeElement.querySelectorAll('tbody tr');
+    expect(app.useBodydata_()).toBeFalse();
+    expect(app.tableData).toBe(app.bodydata);
+    expect(rows.length).toBe(3);
+    expect(rows[0].textContent).toContain('Anna Kovács');
+  });
+
+  it('should render bodydata_ when the logical function is true', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    app.showBodydata_ = true;
+    fixture.detectChanges();
+
+    const rows = fixture.nativeElement.querySelectorAll('tbody tr');
+    expect(app.useBodydata_()).toBeTrue();
+    expect(app.tableData).toBe(app.bodydata_);
+    expect(rows.length).toBe(2);
+    expect(rows[0].textContent).toContain('Dóra Kiss');
+  });
+
+  it('should remove the selected row from the active table source', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    app.showBodydata_ = true;
+
+    app.deleteRow(0);
+    fixture.detectChanges();
+
+    expect(app.bodydata_.length).toBe(1);
+    expect(app.bodydata_[0]['name']).toBe('Endre Varga');
+    expect(app.bodydata.length).toBe(3);
   });
 
   it('should ignore out-of-range delete indexes', () => {
