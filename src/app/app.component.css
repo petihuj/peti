@@ -1,0 +1,101 @@
+.page {
+  max-width: 720px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.lead,
+.empty {
+  margin: 0 0 1.25rem;
+  color: #5c6570;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #d8dee6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #e6ebf0;
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #66707a;
+  background: #f4f6f8;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+td.h2 {
+  font-weight: 500;
+}
+
+.actions {
+  width: 3rem;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #e2b4b4;
+  border-radius: 6px;
+  background: #fff5f5;
+  color: #b42318;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
+}
+
+.sprite {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.sprite-elutasit::before,
+.sprite-elutasit::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.sprite-elutasit::before {
+  transform: rotate(45deg);
+}
+
+.sprite-elutasit::after {
+  transform: rotate(-45deg);
+}
