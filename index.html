@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOAP vs JSON összehasonlítás</title>
+  <meta name="description" content="SOAP és JSON (REST) összehasonlítása: protokoll, formátum, példák, méret, biztonság, és mikor melyiket válaszd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#tartalom">Ugrás a tartalomhoz</a>
+
+  <header class="hero">
+    <p class="eyebrow">Összehasonlító dosszié · 2026</p>
+    <h1>SOAP és JSON</h1>
+    <p class="lede">
+      A SOAP protokoll, a JSON adatformátum. Gyakran mégis egymással vetik össze őket,
+      mert a gyakorlatban a <strong>SOAP + XML</strong> és a <strong>REST + JSON</strong>
+      a két domináns API-stílus.
+    </p>
+    <nav class="toc" aria-label="Tartalomjegyzék">
+      <a href="#fogalmak">Fogalmak</a>
+      <a href="#pelda">Ugyanaz az üzenet</a>
+      <a href="#matrix">Összehasonlító tábla</a>
+      <a href="#dontes">Melyiket válaszd</a>
+    </nav>
+  </header>
+
+  <main id="tartalom">
+    <section id="fogalmak" class="split">
+      <article class="card soap">
+        <p class="tag">Protokoll</p>
+        <h2>SOAP</h2>
+        <p class="full">Simple Object Access Protocol</p>
+        <p>
+          XML-alapú <em>üzenetprotokoll</em>. Van borítéka (Envelope), opcionális fejléce,
+          törzse és szabványos hibája (Fault). A szerződés WSDL-ben van leírva;
+          a kliens és a szerver szigorúan ehhez igazodik.
+        </p>
+        <ul>
+          <li>Formátum: XML</li>
+          <li>Transzport: HTTP, SMTP, TCP…</li>
+          <li>Biztonság: WS-Security, aláírás, titkosítás</li>
+          <li>Tipikus: bank, kormányzat, SAP, legacy enterprise</li>
+        </ul>
+      </article>
+
+      <article class="card json">
+        <p class="tag">Formátum</p>
+        <h2>JSON</h2>
+        <p class="full">JavaScript Object Notation</p>
+        <p>
+          Könnyű <em>adatcsere-formátum</em>, nem protokoll. REST API-kban HTTP-n utazik:
+          az ige, az URL és a státuszkód viszi a protokollt, a JSON csak a törzset.
+        </p>
+        <ul>
+          <li>Formátum: JSON (objektum, tömb, skalár)</li>
+          <li>Transzport: jellemzően HTTP/HTTPS</li>
+          <li>Biztonság: TLS + token (Bearer, OAuth)</li>
+          <li>Tipikus: web, mobil, mikroszolgáltatások</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="pelda" class="examples">
+      <div class="section-head">
+        <h2>Ugyanaz a művelet, két üzenet</h2>
+        <p>Felhasználó lekérése azonosító alapján. A SOAP borítékot és névtereket visz; a JSON a HTTP-re támaszkodik.</p>
+      </div>
+
+      <div class="example-toolbar" role="tablist" aria-label="Üzenettípus">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-example="request">Kérés</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-example="response">Válasz</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-example="error">Hiba</button>
+      </div>
+
+      <div class="payload-grid">
+        <figure class="payload soap">
+          <figcaption>
+            <span>SOAP / XML</span>
+            <span class="bytes" data-bytes-for="soap">— bájt</span>
+          </figcaption>
+          <pre><code id="soap-sample"></code></pre>
+        </figure>
+        <figure class="payload json">
+          <figcaption>
+            <span>JSON / REST</span>
+            <span class="bytes" data-bytes-for="json">— bájt</span>
+          </figcaption>
+          <pre><code id="json-sample"></code></pre>
+        </figure>
+      </div>
+
+      <div class="size-meter" aria-label="Üzenetméret arány">
+        <p class="size-label">Méretarány ennél a példánál</p>
+        <div class="bars">
+          <div class="bar soap">
+            <span class="bar-fill" id="soap-bar"></span>
+            <span class="bar-caption" id="soap-bar-label">SOAP</span>
+          </div>
+          <div class="bar json">
+            <span class="bar-fill" id="json-bar"></span>
+            <span class="bar-caption" id="json-bar-label">JSON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="matrix">
+      <div class="section-head">
+        <h2>Összehasonlító tábla</h2>
+        <p>A JSON oszlop a mindennapi REST + JSON gyakorlatot mutatja, nem a JSON mint szintaxis minden lehetséges használatát.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Szempont</th>
+              <th scope="col">SOAP</th>
+              <th scope="col">JSON (REST)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mi ez</th>
+              <td>Protokoll (üzenetcsere-szabály)</td>
+              <td>Adatformátum; a REST adja a protokollt</td>
+            </tr>
+            <tr>
+              <th scope="row">Ábrázolás</th>
+              <td>XML, névterekkel, sémával</td>
+              <td>Objektum / tömb / skalár, opcionális JSON Schema</td>
+            </tr>
+            <tr>
+              <th scope="row">Szerződés</th>
+              <td>WSDL — géppel olvasható, kötelező</td>
+              <td>OpenAPI opcionális; gyakran dokumentáció</td>
+            </tr>
+            <tr>
+              <th scope="row">Transzport</th>
+              <td>HTTP, SMTP, JMS, TCP…</td>
+              <td>Szinte mindig HTTP(S)</td>
+            </tr>
+            <tr>
+              <th scope="row">Hibakezelés</th>
+              <td><code>Fault</code> a borítékban, strukturált</td>
+              <td>HTTP státusz (4xx/5xx) + JSON törzs</td>
+            </tr>
+            <tr>
+              <th scope="row">Biztonság</th>
+              <td>WS-Security: aláírás, titkosítás, token a fejlécben</td>
+              <td>TLS, OAuth2 / JWT, API-kulcs</td>
+            </tr>
+            <tr>
+              <th scope="row">Állapot</th>
+              <td>Lehet állapotmentes vagy -tartó</td>
+              <td>REST szerint állapotmentes</td>
+            </tr>
+            <tr>
+              <th scope="row">Gyorsítótár</th>
+              <td>POST-domináns, nehezen cache-elhető</td>
+              <td>GET + HTTP cache természetes</td>
+            </tr>
+            <tr>
+              <th scope="row">Verbózitás</th>
+              <td>Nagy: címkék, névterek, boríték</td>
+              <td>Tömör, kevesebb zaj</td>
+            </tr>
+            <tr>
+              <th scope="row">Böngésző / JS</th>
+              <td>Nincs natív SOAP-kliens</td>
+              <td><code>JSON.parse</code>, <code>fetch</code> natív</td>
+            </tr>
+            <tr>
+              <th scope="row">Típusosság</th>
+              <td>XSD: dátum, decimális, enumeráció</td>
+              <td>Gyenge magában; séma vagy TypeScript rátehető</td>
+            </tr>
+            <tr>
+              <th scope="row">Verziókezelés</th>
+              <td>Névtér + WSDL verzió</td>
+              <td>URL (<code>/v1</code>), fejléc, vagy evolúció</td>
+            </tr>
+            <tr>
+              <th scope="row">Eszközök</th>
+              <td>wsimport, SOAP UI, enterprise ESB</td>
+              <td>curl, Postman, böngésző, OpenAPI codegen</td>
+            </tr>
+            <tr>
+              <th scope="row">Hol erős</th>
+              <td>Szigorú szerződés, ACID-szerű integráció, WS-*</td>
+              <td>Publikus API, mobil, SPA, mikroszolgáltatás</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="dontes" class="wizard">
+      <div class="section-head">
+        <h2>Melyiket válaszd?</h2>
+        <p>Négy kérdés. A pontszám a SOAP-ot vagy a JSON/REST-et ajánlja — a végső döntés a meglévő rendszerhez is igazodik.</p>
+      </div>
+
+      <form id="wizard-form" class="wizard-form">
+        <fieldset>
+          <legend>1. Van-e már WSDL-es partner vagy ESB?</legend>
+          <label><input type="radio" name="q1" value="soap" required /> Igen, SOAP-végpontot kell hívni vagy kiadni</label>
+          <label><input type="radio" name="q1" value="json" /> Nincs, zöldmezős vagy REST-es a környezet</label>
+        </fieldset>
+        <fieldset>
+          <legend>2. Milyen kliensek fogyasztják?</legend>
+          <label><input type="radio" name="q2" value="soap" required /> Java/.NET enterprise, szigorú XSD</label>
+          <label><input type="radio" name="q2" value="json" /> Böngésző, mobil, Node, Python, nyilvános fejlesztők</label>
+        </fieldset>
+        <fieldset>
+          <legend>3. Kell-e üzenetszintű biztonság (aláírás a törzsre, nem csak TLS)?</legend>
+          <label><input type="radio" name="q3" value="soap" required /> Igen, WS-Security vagy hasonló elvárás</label>
+          <label><input type="radio" name="q3" value="json" /> Elég a HTTPS + OAuth / JWT</label>
+        </fieldset>
+        <fieldset>
+          <legend>4. Mi a fontosabb: szerződéses merevség vagy sebesség / egyszerűség?</legend>
+          <label><input type="radio" name="q4" value="soap" required /> Szerződés, audithatóság, hosszú távú stabilitás</label>
+          <label><input type="radio" name="q4" value="json" /> Gyors iteráció, kisebb payload, könnyű parse</label>
+        </fieldset>
+        <button type="submit">Ajánlás mutatása</button>
+      </form>
+
+      <div id="wizard-result" class="wizard-result" hidden>
+        <p class="result-kicker" id="result-kicker"></p>
+        <h3 id="result-title"></h3>
+        <p id="result-body"></p>
+        <p class="scoreline" id="result-score"></p>
+      </div>
+    </section>
+
+    <section class="takeaways">
+      <h2>Röviden</h2>
+      <ul>
+        <li><strong>SOAP</strong> akkor nyer, ha a szerződés, a WS-* stack és a meglévő enterprise integráció a kényszer.</li>
+        <li><strong>JSON</strong> akkor nyer, ha HTTP-erőforrásokat adsz webes és mobil klienseknek, és a méret / egyszerűség számít.</li>
+        <li>Nem helyettesítik egymást egy az egyben: SOAP-ot JSON-re cserélni protokollváltás, nem csak szintaxiscsere.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>peti · SOAP vs JSON összehasonlítás. A JSON itt a REST + JSON gyakorlatot jelenti.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
