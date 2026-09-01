@@ -1,0 +1,11 @@
+{
+  "name": "peti",
+  "install": "if [ -f package.json ]; then npm ci; else echo 'No package.json on this revision; skipping npm install'; fi",
+  "terminals": [
+    {
+      "name": "dev server",
+      "command": "if [ -f package.json ]; then NG_CLI_ANALYTICS=false npm start -- --host 0.0.0.0 --port 4200; else echo 'No package.json on this revision; nothing to serve'; fi"
+    }
+  ],
+  "ports": [4200]
+}
